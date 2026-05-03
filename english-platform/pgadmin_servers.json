@@ -1,0 +1,13 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "Brainny Database",
+            "Group": "Servers",
+            "Port": 5432,
+            "Username": "admin",
+            "Host": "db",
+            "SSLMode": "prefer",
+            "MaintenanceDB": "english_db"
+        }
+    }
+}

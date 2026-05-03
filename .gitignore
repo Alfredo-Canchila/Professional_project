@@ -1,0 +1,57 @@
+# Carpeta de agentes - excluida del repositorio
+.agents/
+
+# Variables de entorno
+.env
+*.env
+.env.local
+.env.production
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg-info/
+dist/
+build/
+*.egg
+.Python
+.venv/
+venv/
+env/
+
+# Node / Frontend
+frontend/node_modules/
+node_modules/
+frontend/.next/
+frontend/dist/
+frontend/build/
+.npm
+
+# Logs
+*.log
+npm-debug.log*
+
+# Docker volumes & data locales
+postgres_data/
+pgadmin_data/
+media/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# IDEs y editores
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Archivos estáticos recolectados (Django collectstatic)
+backend/staticfiles/
