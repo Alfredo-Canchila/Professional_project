@@ -155,5 +155,8 @@ Professional_project/
 
 ## 👨‍💻 Autor
 
-**Alfredo Canchila**
-Proyecto desarrollado como trabajo profesional — 2026.
+**Alfredo José Canchila Guzmán**
+Estudiante de la materia practica profesional
+
+## Tutor 
+***Ing. John Rodriguez**
