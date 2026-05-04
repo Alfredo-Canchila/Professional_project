@@ -1,6 +1,6 @@
 # 🧠 Brainny English Platform
 
-Plataforma educativa de inglés full-stack desarrollada como proyecto profesional. Permite a estudiantes aprender inglés de nivel A1/A2 mediante lecciones interactivas, ejercicios, sistema de asignaciones y exámenes finales por unidad.
+Plataforma educativa de inglés full-stack desarrollada como proyecto profesional. Permite a estudiantes aprender inglés de niveles **A1 y A2** mediante lecciones interactivas, ejercicios, sistema de asignaciones del profesor y exámenes finales desbloqueables por unidad.
 
 ## 🛠️ Stack Tecnológico
 
@@ -14,52 +14,52 @@ Plataforma educativa de inglés full-stack desarrollada como proyecto profesiona
 
 ---
 
-## 🚀 Cómo correr el proyecto (desde cero)
+## 🚀 Instalación y puesta en marcha (desde cero)
 
-### Requisitos previos
-- Tener [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y corriendo.
+### ✅ Requisitos previos
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/) instalado y corriendo.
 - Git instalado.
 
-### 1. Clonar el repositorio
+---
+
+### Paso 1 — Clonar el repositorio
 ```bash
 git clone https://github.com/Alfredo-Canchila/Professional_project.git
 cd Professional_project/english-platform
 ```
 
-### 2. Crear el archivo de variables de entorno
-En la carpeta `english-platform`, crear un archivo llamado `.env` con el siguiente contenido:
-```env
-EMAIL_HOST_USER=tu_correo@gmail.com
-EMAIL_HOST_PASSWORD=tu_contraseña_de_app
-```
-> ⚠️ Estos valores son opcionales para revisar la plataforma. Si no los tienes, la app funciona igual, solo no enviará correos.
+---
 
-### 3. Levantar todos los contenedores
+### Paso 2 — Levantar todos los contenedores
 ```bash
 docker compose up -d --build
 ```
-Esperar aproximadamente 1-2 minutos a que todo inicie correctamente.
+> ⏳ La primera vez tarda 2-3 minutos mientras descarga las imágenes de Docker.
 
-### 4. Aplicar las migraciones de la base de datos
+Verifica que todo esté corriendo:
+```bash
+docker compose ps
+```
+Deberías ver 4 servicios activos: `db`, `backend`, `frontend` y `pgadmin`.
+
+---
+
+### Paso 3 — Aplicar las migraciones
 ```bash
 docker compose exec backend python manage.py migrate
 ```
 
-### 5. Cargar todo el contenido del curso A1
-```bash
-docker compose exec backend python manage.py seed_a1_full
-```
+---
 
-### 6. (Opcional) Cargar datos de clases y profesores
+### Paso 4 — ⭐ Cargar TODO el contenido con un solo comando
 ```bash
-docker compose exec backend python manage.py seed_scheduling_data
+docker compose exec backend python manage.py seed_all
 ```
-
-### 7. Crear un usuario administrador/profesor
-```bash
-docker compose exec backend python manage.py createsuperuser
-```
-Seguir las instrucciones en pantalla para ingresar usuario, email y contraseña.
+Este comando carga automáticamente:
+- 📚 **Nivel A1** — 7 unidades, 35 lecciones, ejercicios interactivos y exámenes finales
+- 📚 **Nivel A2** — 3 unidades, 15 lecciones, ejercicios interactivos y exámenes finales
+- 📅 Datos de disponibilidad y clases para profesores
+- 👤 **3 cuentas demo** listas para usar (ver abajo)
 
 ---
 
@@ -67,42 +67,71 @@ Seguir las instrucciones en pantalla para ingresar usuario, email y contraseña.
 
 | Servicio | URL |
 |---|---|
-| 🖥️ Plataforma (Frontend) | http://localhost:5173 |
+| 🖥️ **Plataforma (Frontend)** | **http://localhost:5173** |
 | ⚙️ API Backend | http://localhost:8000/api |
 | 🔧 Panel Admin Django | http://localhost:8000/admin |
 | 🐘 pgAdmin (Base de datos) | http://localhost:5050 |
 
-### Credenciales pgAdmin
-- **Email:** admin@brainny.com
-- **Password:** admin
-- **Conexión a PostgreSQL:**
-  - Host: `localhost`
-  - Puerto: `5432`
-  - Base de datos: `english_db`
-  - Usuario: `admin`
-  - Contraseña: `secure_password`
+---
+
+## 🔑 Cuentas Demo (creadas automáticamente por `seed_all`)
+
+| Rol | Email | Contraseña |
+|---|---|---|
+| 👨‍💼 **Administrador** | admin@brainny.com | `Brainny2026!` |
+| 👨‍🏫 **Profesor** | teacher@brainny.com | `Brainny2026!` |
+| 👩‍🎓 **Estudiante** | student@brainny.com | `Brainny2026!` |
 
 ---
 
-## 📚 Funcionalidades implementadas
+## 📚 Contenido del Curso
 
-### Panel del Estudiante
-- ✅ Registro e inicio de sesión con JWT
+### Nivel A1 — Beginner (7 Unidades)
+| Unidad | Temas |
+|---|---|
+| Unit 1: The Basics | Greetings, Alphabet, Numbers 1-10, Numbers 11-100, Jobs |
+| Unit 2: Personal Info & World | Pronouns, Countries, Family, Everyday Objects, Colors |
+| Unit 3: Nouns & Adjectives | Adjectives, Rooms, Food, Clothes, Body Parts |
+| Unit 4: Articles, Plurals & Time | Articles (a/an/the), Plurals, Days, Months, Telling Time |
+| Unit 5: Daily Life | Daily Routines, Simple Present, Prepositions (time), Shopping |
+| Unit 6: Preferences & Possession | Like/Dislike/Love, Possessive Adjectives, House & Home |
+| Unit 7: Abilities & Locations | Can/Can't, Prepositions (place), There is/are, Directions |
+
+### Nivel A2 — Elementary (3 Unidades)
+| Unidad | Temas |
+|---|---|
+| Unit 1: Past & Comparisons | Past Simple (regular & irregular), Past Continuous, Comparatives, Superlatives |
+| Unit 2: Future, Modals & Quantities | Going to vs Will, Can/Could/Be able to, Should/Must/Have to, First Conditional, Countable/Uncountable |
+| Unit 3: Advanced Expression | Present Perfect, Adverbs, Gerunds & Infinitives, Prepositions of movement, Passive Voice |
+
+---
+
+## 📋 Funcionalidades implementadas
+
+### 🎓 Panel del Estudiante
+- ✅ Registro e inicio de sesión con JWT (tokens seguros)
 - ✅ Onboarding wizard para nuevos estudiantes
-- ✅ Dashboard con progreso, racha diaria y XP
-- ✅ Módulos de aprendizaje con 7 unidades A1 y +35 lecciones
-- ✅ Lecciones interactivas con explicaciones gramaticales y ejercicios
-- ✅ Sistema de badges y gamificación
-- ✅ Visualización de actividades asignadas por el profesor
-- ✅ Exámenes finales desbloqueables por unidad
+- ✅ Dashboard con progreso, racha diaria y puntos XP
+- ✅ Catálogo de módulos A1 y A2 con barra de progreso por unidad
+- ✅ Buscador de lecciones en tiempo real
+- ✅ Lecciones interactivas con teoría, ejemplos y tips gramaticales
+- ✅ Ejercicios interactivos: Fill in the Gaps y Reorder sentences
+- ✅ Sistema de badges y gamificación (logros)
+- ✅ Actividades asignadas por el profesor con estado (pendiente/completado)
+- ✅ Exámenes finales por unidad (se desbloquean al completar todas las lecciones)
+- ✅ Resultado inmediato con puntaje y estado (aprobado/reprobado)
+- ✅ Reserva de clases con profesores disponibles
+- ✅ Perfil del estudiante editable
+- ✅ Página 404 personalizada
 
-### Panel del Profesor (Teacher Dashboard)
+### 👨‍🏫 Panel del Profesor (Teacher Dashboard)
 - ✅ Registro y gestión de estudiantes (crear, editar, eliminar)
 - ✅ Asignación de lecciones específicas a estudiantes
-- ✅ Markbook: seguimiento del progreso en tiempo real
-- ✅ Visualización de resultados de exámenes
-- ✅ Descarga de resultados en formato JSON
-- ✅ Gestión de disponibilidad y reservas de clases
+- ✅ Markbook: seguimiento del progreso de todos los estudiantes en tiempo real
+- ✅ Visualización de resultados de exámenes finales
+- ✅ Descarga de resultados de exámenes en formato JSON
+- ✅ Gestión de disponibilidad horaria para clases
+- ✅ Vista de reservas pendientes y completadas
 
 ---
 
@@ -111,24 +140,41 @@ Seguir las instrucciones en pantalla para ingresar usuario, email y contraseña.
 ```
 Professional_project/
 ├── english-platform/
-│   ├── backend/              # Django API
+│   ├── backend/                  # Django REST API
 │   │   ├── apps/
-│   │   │   ├── learning/     # Módulos, lecciones, exámenes, asignaciones
-│   │   │   ├── users/        # Autenticación y perfiles
-│   │   │   └── scheduling/   # Reservas y clases
-│   │   └── core/             # Configuración Django
-│   ├── frontend/             # React + TypeScript
+│   │   │   ├── learning/         # Módulos, lecciones, ejercicios, exámenes, asignaciones
+│   │   │   │   └── management/
+│   │   │   │       └── commands/
+│   │   │   │           └── seed_all.py  ← Comando maestro de datos
+│   │   │   ├── users/            # Autenticación JWT y perfiles
+│   │   │   └── scheduling/       # Reservas y clases
+│   │   └── core/                 # Configuración Django (settings, urls)
+│   ├── frontend/                 # React + TypeScript (Vite)
 │   │   └── src/
-│   │       ├── pages/        # Todas las páginas
-│   │       ├── components/   # Componentes reutilizables
-│   │       ├── store/        # Estado global (Zustand)
-│   │       └── utils/        # API client
-│   ├── nginx/                # Configuración Nginx
-│   └── docker-compose.yml    # Orquestación de contenedores
+│   │       ├── pages/            # LoginPage, Dashboard, ModulesPage, ExamPage...
+│   │       ├── components/       # AdminExams, AdminAssignments, Markbook...
+│   │       ├── store/            # Estado global con Zustand
+│   │       └── utils/            # Axios API client
+│   ├── nginx/                    # Configuración del servidor Nginx
+│   └── docker-compose.yml        # Orquestación de los 4 contenedores
 ```
 
 ---
 
+## 🐘 Acceso a la base de datos con pgAdmin
+
+1. Ir a **http://localhost:5050**
+2. Login: `admin@brainny.com` / `admin`
+3. Crear nueva conexión:
+   - **Host:** `localhost`
+   - **Port:** `5432`
+   - **Database:** `english_db`
+   - **Username:** `admin`
+   - **Password:** `secure_password`
+
+---
+
 ## 👨‍💻 Autor
-**Alfredo Canchila**  
-Proyecto desarrollado como trabajo profesional.
+
+**Alfredo Canchila**
+Proyecto desarrollado como trabajo profesional — 2026.
