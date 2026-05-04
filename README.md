@@ -74,16 +74,6 @@ Este comando carga automáticamente:
 
 ---
 
-## 🔑 Cuentas Demo (creadas automáticamente por `seed_all`)
-
-| Rol | Email | Contraseña |
-|---|---|---|
-| 👨‍💼 **Administrador** | admin@brainny.com | `Brainny2026!` |
-| 👨‍🏫 **Profesor** | teacher@brainny.com | `Brainny2026!` |
-| 👩‍🎓 **Estudiante** | student@brainny.com | `Brainny2026!` |
-
----
-
 ## 📚 Contenido del Curso
 
 ### Nivel A1 — Beginner (7 Unidades)
