@@ -149,18 +149,7 @@ Professional_project/
 │   └── docker-compose.yml        # Orquestación de los 4 contenedores
 ```
 
----
 
-## 🐘 Acceso a la base de datos con pgAdmin
-
-1. Ir a **http://localhost:5050**
-2. Login: `admin@brainny.com` / `admin`
-3. Crear nueva conexión:
-   - **Host:** `localhost`
-   - **Port:** `5432`
-   - **Database:** `english_db`
-   - **Username:** `admin`
-   - **Password:** `secure_password`
 
 ---
 
