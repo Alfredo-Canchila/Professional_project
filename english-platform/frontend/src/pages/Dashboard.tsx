@@ -7,6 +7,8 @@ import { useAuthStore } from '../store/useAuthStore';
 import { BookOpen, Calendar, Trophy, LogOut, Star, Clock, Video, Loader2, User, Zap, Flame } from 'lucide-react';
 import api from '../utils/api';
 import ReviewModal from '../components/scheduling/ReviewModal';
+import RewardsPanel from '../components/dashboard/RewardsPanel';
+import { Coins } from 'lucide-react';
 
 const Dashboard: React.FC = () => {
   const { progressPercentage, setProgress } = useUserStore();
@@ -102,22 +104,24 @@ const Dashboard: React.FC = () => {
         })()}
 
         {/* XP & Streak Mini Bar */}
-        {((user as any)?.xp_points > 0 || (user as any)?.streak_count > 0) && (
-          <div className="flex gap-6">
-            <div className="soft-ui-box px-6 py-4 flex items-center gap-3">
-              <Zap size={18} className="text-primary-600" />
-              <span className="font-bold text-gray-700">{(user as any)?.xp_points} XP</span>
-            </div>
-            <div className="soft-ui-box px-6 py-4 flex items-center gap-3">
-              <Flame size={18} className="text-orange-500" />
-              <span className="font-bold text-gray-700">{(user as any)?.streak_count} Day Streak</span>
-            </div>
-            <Link to="/profile" className="soft-ui-box px-6 py-4 flex items-center gap-3 hover:text-primary-600 transition-colors">
-              <Trophy size={18} className="text-yellow-500" />
-              <span className="font-bold text-gray-700">View Badges</span>
-            </Link>
+        <div className="flex flex-wrap gap-4">
+          <div className="soft-ui-box px-6 py-4 flex items-center gap-3">
+            <Zap size={18} className="text-primary-600" />
+            <span className="font-bold text-gray-700">{user?.xp_points || 0} XP</span>
           </div>
-        )}
+          <div className="soft-ui-box px-6 py-4 flex items-center gap-3">
+            <Flame size={18} className="text-orange-500" />
+            <span className="font-bold text-gray-700">{user?.streak_count || 0} Day Streak</span>
+          </div>
+          <div className="soft-ui-box px-6 py-4 flex items-center gap-3">
+            <Coins size={18} className="text-yellow-500" />
+            <span className="font-bold text-gray-700">{user?.points_balance || 0} Points</span>
+          </div>
+          <Link to="/profile" className="soft-ui-box px-6 py-4 flex items-center gap-3 hover:text-primary-600 transition-colors ml-auto">
+            <Trophy size={18} className="text-yellow-500" />
+            <span className="font-bold text-gray-700">View Badges</span>
+          </Link>
+        </div>
 
         {/* Top Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -143,11 +147,33 @@ const Dashboard: React.FC = () => {
             </div>
           </Link>
 
-          {/* Activity Chart Card */}
+          {/* Rewards Panel Card */}
           <div className="md:col-span-1">
-            <ActivityChart />
+            <RewardsPanel />
           </div>
           
+        </div>
+
+        {/* Analytics Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2">
+            <ActivityChart />
+          </div>
+          <div className="soft-ui-box p-6 flex flex-col justify-center bg-gradient-to-br from-secondary/5 to-primary/5 border border-white/50">
+            <h4 className="text-xl font-black text-gray-800 mb-2">Learning Analytics</h4>
+            <p className="text-sm text-gray-500 leading-relaxed mb-6">
+              You are in the <span className="text-primary-600 font-bold text-lg">Top 15%</span> of students this week. Keep maintaining your streak to unlock the "Master Speaker" badge!
+            </p>
+            <div className="space-y-4">
+              <div className="flex justify-between items-center text-xs font-bold text-gray-400">
+                <span>WEEKLY GOAL</span>
+                <span>80%</span>
+              </div>
+              <div className="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+                <div className="h-full bg-secondary w-[80%]" />
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Quick Stats / Actions */}

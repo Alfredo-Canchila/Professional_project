@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Course, Level, Unit, Lesson, Enrollment, LessonCompletion, Exercise, Assignment, FinalExam, ExamQuestion, ExamSubmission
+from .models import Course, Level, Unit, Lesson, Enrollment, LessonCompletion, Exercise, Assignment, FinalExam, ExamQuestion, ExamSubmission, CollaborationGroup, GroupAssignment
 
 class ExerciseSerializer(serializers.ModelSerializer):
     class Meta:
@@ -66,3 +66,17 @@ class ExamSubmissionSerializer(serializers.ModelSerializer):
     class Meta:
         model = ExamSubmission
         fields = '__all__'
+
+class CollaborationGroupSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = CollaborationGroup
+        fields = '__all__'
+        read_only_fields = ['created_by', 'created_at']
+
+class GroupAssignmentSerializer(serializers.ModelSerializer):
+    group_name = serializers.ReadOnlyField(source='group.name')
+    lesson_title = serializers.ReadOnlyField(source='lesson.title')
+    class Meta:
+        model = GroupAssignment
+        fields = '__all__'
+        read_only_fields = ['assigned_by', 'assigned_at']

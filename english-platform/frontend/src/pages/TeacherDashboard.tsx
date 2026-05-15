@@ -13,16 +13,20 @@ import {
   Plus,
   BookOpen,
   UserPlus,
-  LayoutDashboard
+  LayoutDashboard,
+  Users2,
+  MessageCircle
 } from 'lucide-react';
 import AdminEnrollment from '../components/admin/AdminEnrollment';
 import Markbook from '../components/admin/Markbook';
 import AdminAssignments from '../components/admin/AdminAssignments';
 import AdminExams from '../components/admin/AdminExams';
+import CollaborativeWork from '../components/admin/CollaborativeWork';
+import ConversationClubs from '../components/admin/ConversationClubs';
 
 const TeacherDashboard: React.FC = () => {
   const { user } = useAuthStore();
-  const [activeTab, setActiveTab] = useState<'overview' | 'enroll' | 'assignments' | 'exams' | 'markbook'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'enroll' | 'assignments' | 'exams' | 'markbook' | 'collaborative' | 'clubs'>('overview');
   const [bookings, setBookings] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState({
@@ -99,6 +103,12 @@ const TeacherDashboard: React.FC = () => {
               </button>
               <button onClick={() => setActiveTab('markbook')} className={`px-6 py-3 rounded-xl flex items-center gap-2 transition-all ${activeTab === 'markbook' ? 'bg-white text-primary-600 shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
                  <BookOpen size={18} /> Markbook
+              </button>
+              <button onClick={() => setActiveTab('collaborative')} className={`px-6 py-3 rounded-xl flex items-center gap-2 transition-all ${activeTab === 'collaborative' ? 'bg-white text-indigo-600 shadow-sm' : 'text-gray-400 hover:text-indigo-500'}`}>
+                 <Users2 size={18} /> Trabajo Colaborativo
+              </button>
+              <button onClick={() => setActiveTab('clubs')} className={`px-6 py-3 rounded-xl flex items-center gap-2 transition-all ${activeTab === 'clubs' ? 'bg-white text-emerald-600 shadow-sm' : 'text-gray-400 hover:text-emerald-500'}`}>
+                 <MessageCircle size={18} /> Clubes de Conversación
               </button>
               <Link to="/modules?level=A1" className="px-6 py-3 rounded-xl flex items-center gap-2 transition-all text-gray-400 hover:text-primary-600">
                  <BookOpen size={18} /> Ver A1
@@ -221,6 +231,8 @@ const TeacherDashboard: React.FC = () => {
         {activeTab === 'assignments' && <AdminAssignments />}
         {activeTab === 'exams' && <AdminExams />}
         {activeTab === 'markbook' && <Markbook />}
+        {activeTab === 'collaborative' && <CollaborativeWork />}
+        {activeTab === 'clubs' && <ConversationClubs />}
 
       </div>
     </div>

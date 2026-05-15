@@ -38,3 +38,17 @@ class Review(models.Model):
 
     def __str__(self):
         return f"Review for {self.teacher.username} by {self.student.username}"
+
+class ConversationClub(models.Model):
+    title = models.CharField(max_length=200)
+    description = models.TextField()
+    start_time = models.DateTimeField()
+    end_time = models.DateTimeField()
+    teacher = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='led_clubs', on_delete=models.CASCADE)
+    meeting_link = models.URLField()
+    level_required = models.CharField(max_length=20, default='A1') # e.g., A1, A2
+    max_participants = models.IntegerField(default=10)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title

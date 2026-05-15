@@ -154,4 +154,35 @@ class ExamSubmission(models.Model):
     def __str__(self):
         return f"{self.student.username} - {self.exam.title}: {self.score}"
 
+class UnlockedTip(models.Model):
+    student = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='unlocked_tips', on_delete=models.CASCADE)
+    lesson = models.ForeignKey(Lesson, related_name='unlocked_by_students', on_delete=models.CASCADE)
+    unlocked_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('student', 'lesson')
+
+    def __str__(self):
+        return f"{self.student.username} unlocked tip for {self.lesson.title}"
+
+
+class CollaborationGroup(models.Model):
+    name = models.CharField(max_length=100)
+    students = models.ManyToManyField(settings.AUTH_USER_MODEL, related_name='collaboration_groups')
+    created_at = models.DateTimeField(auto_now_add=True)
+    created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name='created_groups')
+
+    def __str__(self):
+        return self.name
+
+class GroupAssignment(models.Model):
+    group = models.ForeignKey(CollaborationGroup, related_name='assignments', on_delete=models.CASCADE)
+    lesson = models.ForeignKey(Lesson, on_delete=models.CASCADE)
+    assigned_by = models.ForeignKey(settings.AUTH_USER_MODEL, related_name='given_group_assignments', on_delete=models.SET_NULL, null=True)
+    assigned_at = models.DateTimeField(auto_now_add=True)
+    is_completed = models.BooleanField(default=False)
+    progress_notes = models.TextField(blank=True, null=True)
+
+    def __str__(self):
+        return f"Group Assignment: {self.lesson.title} for {self.group.name}"
 

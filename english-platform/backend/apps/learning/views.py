@@ -2,11 +2,12 @@ from rest_framework import viewsets, permissions
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from django.utils import timezone
-from .models import Course, Level, Unit, Lesson, Enrollment, LessonCompletion, Badge, UserBadge, Assignment, FinalExam, ExamSubmission
 from .serializers import (
     CourseSerializer, LevelSerializer, UnitSerializer, 
-    LessonSerializer, EnrollmentSerializer, AssignmentSerializer, FinalExamSerializer, ExamSubmissionSerializer
+    LessonSerializer, EnrollmentSerializer, AssignmentSerializer, FinalExamSerializer, ExamSubmissionSerializer,
+    CollaborationGroupSerializer, GroupAssignmentSerializer
 )
+from .models import Course, Level, Unit, Lesson, Enrollment, LessonCompletion, Badge, UserBadge, Assignment, FinalExam, ExamSubmission, UnlockedTip, CollaborationGroup, GroupAssignment
 
 class AssignmentViewSet(viewsets.ModelViewSet):
     queryset = Assignment.objects.select_related('lesson', 'student', 'assigned_by').all()
@@ -39,6 +40,8 @@ class AssignmentViewSet(viewsets.ModelViewSet):
 
 
 XP_PER_LESSON = 50
+POINTS_PER_LESSON = 100
+TIP_UNLOCK_COST = 500 # Adjust as needed
 
 class CourseViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Course.objects.all()
@@ -72,22 +75,40 @@ class LessonViewSet(viewsets.ReadOnlyModelViewSet):
         )
         
         xp_earned = 0
+        points_earned = 0
+        credits_earned = 0
         new_badges = []
         streak_updated = False
+        milestone_reached = False
 
         if created:
-            # --- Award XP ---
-            user.xp_points = (user.xp_points or 0) + XP_PER_LESSON
+            old_xp = user.xp_points or 0
+            # --- Award XP and Points ---
+            user.xp_points = old_xp + XP_PER_LESSON
+            user.points_balance = (user.points_balance or 0) + POINTS_PER_LESSON
             xp_earned = XP_PER_LESSON
+            points_earned = POINTS_PER_LESSON
 
             # --- Update streak ---
             last = user.last_activity_date
+            old_streak = user.streak_count or 0
             if last is None or (today - last).days > 1:
                 user.streak_count = 1
             elif (today - last).days == 1:
-                user.streak_count = (user.streak_count or 0) + 1
+                user.streak_count = old_streak + 1
                 streak_updated = True
-            # same day: streak unchanged
+                # Check streak milestone (every 7 days)
+                if user.streak_count % 7 == 0:
+                    user.class_credits = (user.class_credits or 0) + 1
+                    credits_earned += 1
+                    milestone_reached = True
+
+            # Check XP milestone (every 1000 XP)
+            if (old_xp // 1000) < (user.xp_points // 1000):
+                user.class_credits = (user.class_credits or 0) + 1
+                credits_earned += 1
+                milestone_reached = True
+
             user.last_activity_date = today
             user.save()
 
@@ -129,11 +150,38 @@ class LessonViewSet(viewsets.ReadOnlyModelViewSet):
             'progress': enrollment.progress_percentage,
             'completed': True,
             'xp_earned': xp_earned,
+            'points_earned': points_earned,
+            'credits_earned': credits_earned,
             'total_xp': user.xp_points,
+            'points_balance': user.points_balance,
+            'class_credits': user.class_credits,
             'streak': user.streak_count,
             'streak_updated': streak_updated,
+            'milestone_reached': milestone_reached,
             'new_badges': new_badges,
         })
+
+    @action(detail=True, methods=['post'])
+    def unlock_tip(self, request, pk=None):
+        lesson = self.get_object()
+        user = request.user
+        
+        if user.points_balance < TIP_UNLOCK_COST:
+            return Response({'detail': 'Not enough points'}, status=400)
+            
+        unlocked, created = UnlockedTip.objects.get_or_create(
+            student=user, lesson=lesson
+        )
+        
+        if created:
+            user.points_balance -= TIP_UNLOCK_COST
+            user.save()
+            return Response({
+                'status': 'unlocked',
+                'points_balance': user.points_balance
+            })
+        
+        return Response({'detail': 'Already unlocked'}, status=200)
 
 class EnrollmentViewSet(viewsets.ModelViewSet):
     queryset = Enrollment.objects.all()
@@ -198,3 +246,25 @@ class ExamSubmissionViewSet(viewsets.ModelViewSet):
         passed = score >= exam.required_score
         serializer.save(student=self.request.user, passed=passed)
 
+
+class CollaborationGroupViewSet(viewsets.ModelViewSet):
+    queryset = CollaborationGroup.objects.all()
+    serializer_class = CollaborationGroupSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.save(created_by=self.request.user)
+
+class GroupAssignmentViewSet(viewsets.ModelViewSet):
+    queryset = GroupAssignment.objects.all()
+    serializer_class = GroupAssignmentSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.role in ['ADMIN', 'TEACHER']:
+            return GroupAssignment.objects.all()
+        return GroupAssignment.objects.filter(group__students=user)
+
+    def perform_create(self, serializer):
+        serializer.save(assigned_by=self.request.user)

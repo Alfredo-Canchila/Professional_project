@@ -10,6 +10,10 @@ interface User {
   avatar_url: string | null;
   rating?: number;
   bio?: string;
+  xp_points: number;
+  points_balance: number;
+  class_credits: number;
+  streak_count: number;
 }
 
 interface AuthState {

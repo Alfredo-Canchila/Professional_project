@@ -15,6 +15,8 @@ class User(AbstractUser):
     reviews_count = models.IntegerField(default=0)
     # Gamification
     xp_points = models.IntegerField(default=0)
+    points_balance = models.IntegerField(default=0) # Spendable points
+    class_credits = models.IntegerField(default=0) # Earned live sessions
     streak_count = models.IntegerField(default=0)
     last_activity_date = models.DateField(null=True, blank=True)
     

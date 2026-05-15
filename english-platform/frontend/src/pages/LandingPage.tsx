@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Star, Award, CheckCircle2, ChevronRight, UserCircle, Check } from 'lucide-react';
+import { BookOpen, Star, Award, CheckCircle2, ChevronRight, UserCircle, Check, Briefcase, Mic2, MessageSquare, FileText, Users, TrendingUp } from 'lucide-react';
 import { TranslatableText } from '../components/ui/TranslatableText';
 import api from '../utils/api';
 
@@ -44,6 +44,9 @@ const LandingPage = () => {
               </a>
               <a href="#testimonials" className="text-gray-600 hover:text-primary-600 font-medium transition-colors hidden md:block">
                 <TranslatableText en="Testimonials" es="Testimonios" />
+              </a>
+              <a href="#professional" className="text-gray-600 hover:text-primary-600 font-medium transition-colors hidden md:block">
+                <TranslatableText en="Professional English" es="Inglés Profesional" />
               </a>
               <a href="#contact" className="text-gray-600 hover:text-primary-600 font-medium transition-colors hidden md:block">
                 <TranslatableText en="Contact" es="Contacto" />
@@ -176,6 +179,197 @@ const LandingPage = () => {
           </div>
         </div>
       </div>
+
+      {/* ===== PROFESSIONAL ENGLISH SECTION ===== */}
+      <div id="professional" className="py-28 relative overflow-hidden">
+        {/* Dark premium background */}
+        <div className="absolute inset-0 bg-[#0d1117]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(99,102,241,0.18),transparent_60%)] pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(16,185,129,0.12),transparent_60%)] pointer-events-none" />
+        {/* Grid pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Badge */}
+          <div className="flex justify-center mb-10">
+            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-indigo-500/30 bg-indigo-500/10 backdrop-blur-sm">
+              <Briefcase className="h-4 w-4 text-indigo-400" />
+              <span className="text-indigo-300 font-bold text-sm tracking-widest uppercase">
+                <TranslatableText en="New · Premium Sessions" es="Nuevo · Sesiones Premium" />
+              </span>
+            </div>
+          </div>
+
+          {/* Title */}
+          <div className="text-center mb-20">
+            <h2 className="text-5xl md:text-6xl font-extrabold leading-tight mb-6">
+              <span className="text-white">Professional </span>
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 via-purple-400 to-emerald-400">
+                English
+              </span>
+            </h2>
+            <p className="text-gray-400 text-lg md:text-xl font-medium max-w-2xl mx-auto leading-relaxed">
+              <TranslatableText
+                en="Elevate your career with targeted sessions designed to master professional communication in English."
+                es="Eleva tu carrera con sesiones diseñadas para dominar la comunicación profesional en inglés."
+              />
+            </p>
+          </div>
+
+          {/* Feature Cards */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+            {[
+              {
+                icon: <MessageSquare className="w-6 h-6" />,
+                color: 'from-indigo-500 to-indigo-600',
+                glow: 'shadow-indigo-500/20',
+                titleEn: 'Job Interview Simulation',
+                titleEs: 'Simulación de Entrevistas',
+                descEn: 'Practice real interview scenarios with expert feedback. Ace your next English-language job interview with confidence.',
+                descEs: 'Practica escenarios de entrevistas reales con retroalimentación experta. Supera tu próxima entrevista con confianza.',
+                tagsEn: ['Q&A practice', 'Body language', 'Vocabulary'],
+                tagsEs: ['Práctica de preguntas', 'Lenguaje corporal', 'Vocabulario'],
+              },
+              {
+                icon: <Mic2 className="w-6 h-6" />,
+                color: 'from-purple-500 to-purple-600',
+                glow: 'shadow-purple-500/20',
+                titleEn: 'Speech & Presentation',
+                titleEs: 'Discursos y Presentaciones',
+                descEn: 'Simulate public speaking in English. Master tone, pacing, and executive presence for high-impact presentations.',
+                descEs: 'Simula oratoria en inglés. Domina el tono, el ritmo y la presencia ejecutiva para presentaciones de alto impacto.',
+                tagsEn: ['Public speaking', 'Pitch deck', 'Persuasion'],
+                tagsEs: ['Oratoria pública', 'Pitch deck', 'Persuasión'],
+              },
+              {
+                icon: <TrendingUp className="w-6 h-6" />,
+                color: 'from-emerald-500 to-emerald-600',
+                glow: 'shadow-emerald-500/20',
+                titleEn: 'Pronunciation Clinic',
+                titleEs: 'Clínica de Pronunciación',
+                descEn: 'Targeted drills to eliminate accent barriers. Speak clearly and be understood in any professional setting worldwide.',
+                descEs: 'Ejercicios para eliminar barreras de acento. Habla con claridad y sé comprendido en cualquier entorno profesional.',
+                tagsEn: ['IPA training', 'Intonation', 'Clarity'],
+                tagsEs: ['Entrenamiento IPA', 'Entonación', 'Claridad'],
+              },
+              {
+                icon: <FileText className="w-6 h-6" />,
+                color: 'from-amber-500 to-orange-500',
+                glow: 'shadow-amber-500/20',
+                titleEn: 'Business Writing',
+                titleEs: 'Escritura Corporativa',
+                descEn: 'Craft compelling emails, reports, and proposals. Learn the structure and tone that decision-makers respond to.',
+                descEs: 'Redacta correos, informes y propuestas convincentes. Aprende la estructura y el tono que responden los tomadores de decisiones.',
+                tagsEn: ['Email etiquette', 'Reports', 'Proposals'],
+                tagsEs: ['Etiqueta de email', 'Informes', 'Propuestas'],
+              },
+              {
+                icon: <Users className="w-6 h-6" />,
+                color: 'from-rose-500 to-pink-500',
+                glow: 'shadow-rose-500/20',
+                titleEn: 'Meetings & Negotiation',
+                titleEs: 'Reuniones y Negociación',
+                descEn: 'Role-play boardroom negotiations, virtual meetings, and cross-cultural business interactions in real time.',
+                descEs: 'Simula negociaciones, reuniones virtuales e interacciones empresariales multiculturales en tiempo real.',
+                tagsEn: ['Role-play', 'Diplomacy', 'Leadership'],
+                tagsEs: ['Role-play', 'Diplomacia', 'Liderazgo'],
+              },
+              {
+                icon: <Star className="w-6 h-6" />,
+                color: 'from-sky-500 to-cyan-500',
+                glow: 'shadow-sky-500/20',
+                titleEn: 'Vocabulary & Networking',
+                titleEs: 'Vocabulario y Networking',
+                descEn: 'Master industry-specific vocabulary and small-talk techniques to build powerful professional connections.',
+                descEs: 'Domina el vocabulario de tu industria y las técnicas de conversación para construir conexiones profesionales poderosas.',
+                tagsEn: ['Industry terms', 'Small talk', 'Conferences'],
+                tagsEs: ['Términos de industria', 'Conversación', 'Conferencias'],
+              },
+            ].map((card, i) => (
+              <div
+                key={i}
+                className={`group relative rounded-2xl border border-white/[0.06] bg-white/[0.04] backdrop-blur-sm p-7 hover:bg-white/[0.08] hover:border-white/[0.12] transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl ${card.glow}`}
+              >
+                {/* Icon */}
+                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${card.color} flex items-center justify-center text-white mb-5 shadow-lg group-hover:scale-110 transition-transform duration-300`}>
+                  {card.icon}
+                </div>
+                <h3 className="text-white font-bold text-lg mb-3">
+                  <TranslatableText en={card.titleEn} es={card.titleEs} />
+                </h3>
+                <p className="text-gray-400 text-sm leading-relaxed mb-5">
+                  <TranslatableText en={card.descEn} es={card.descEs} />
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {card.tagsEn.map((tag, j) => (
+                    <span key={j} className="px-3 py-1 rounded-full text-xs font-bold bg-white/[0.06] text-gray-400 border border-white/[0.08]">
+                      <TranslatableText en={tag} es={card.tagsEs[j]} />
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Stats row */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
+            {[
+              { value: '1:1', labelEn: 'Private sessions', labelEs: 'Sesiones privadas' },
+              { value: '100%', labelEn: 'Online & live', labelEs: 'Online y en vivo' },
+              { value: 'A2+', labelEn: 'Level required', labelEs: 'Nivel requerido' },
+              { value: '60min', labelEn: 'Per session', labelEs: 'Por sesión' },
+            ].map((s, i) => (
+              <div key={i} className="text-center p-6 rounded-2xl border border-white/[0.06] bg-white/[0.03]">
+                <p className="text-3xl font-black text-white mb-1">{s.value}</p>
+                <p className="text-gray-500 text-sm font-medium">
+                  <TranslatableText en={s.labelEn} es={s.labelEs} />
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA Banner */}
+          <div className="relative rounded-3xl overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-emerald-600 opacity-90" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.1),transparent_70%)]" />
+            <div className="relative z-10 px-10 py-14 flex flex-col md:flex-row items-center justify-between gap-8">
+              <div>
+                <h3 className="text-white text-3xl font-extrabold mb-3">
+                  <TranslatableText en="Ready to speak like a professional?" es="¿Listo para hablar como un profesional?" />
+                </h3>
+                <p className="text-white/70 font-medium max-w-xl">
+                  <TranslatableText
+                    en="Join our Professional English program and open doors to global opportunities. Book your first session today."
+                    es="Únete a nuestro programa de Inglés Profesional y abre puertas a oportunidades globales. Reserva tu primera sesión hoy."
+                  />
+                </p>
+                <ul className="mt-5 space-y-2">
+                  {[
+                    { en: 'Expert teacher with corporate experience', es: 'Docente experto con experiencia corporativa' },
+                    { en: 'Personalized session plan', es: 'Plan de sesiones personalizado' },
+                    { en: 'Immediate, actionable feedback', es: 'Retroalimentación inmediata y aplicable' },
+                  ].map((item, i) => (
+                    <li key={i} className="flex items-center gap-3 text-white/90 font-medium text-sm">
+                      <CheckCircle2 className="w-5 h-5 text-emerald-300 flex-shrink-0" />
+                      <TranslatableText en={item.en} es={item.es} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="flex-shrink-0">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-3 px-8 py-5 bg-white text-indigo-700 font-black text-lg rounded-2xl hover:bg-gray-50 transition-all shadow-2xl hover:-translate-y-1 hover:scale-105 active:scale-95"
+                >
+                  <TranslatableText en="Book a Session" es="Reservar Sesión" />
+                  <ChevronRight className="w-5 h-5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* ===== END PROFESSIONAL ENGLISH ===== */}
 
       {/* Teacher Profile */}
       <div id="teacher" className="py-24 bg-background relative overflow-hidden">

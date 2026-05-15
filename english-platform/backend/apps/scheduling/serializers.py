@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import TeacherAvailability, Booking, Review
+from .models import TeacherAvailability, Booking, Review, ConversationClub
 
 class ReviewSerializer(serializers.ModelSerializer):
     student_name = serializers.ReadOnlyField(source='student.username')
@@ -26,3 +26,10 @@ class BookingSerializer(serializers.ModelSerializer):
         model = Booking
         fields = ['id', 'availability_slot', 'status', 'meeting_link', 'created_at']
         read_only_fields = ['status']
+
+class ConversationClubSerializer(serializers.ModelSerializer):
+    teacher_name = serializers.ReadOnlyField(source='teacher.username')
+    class Meta:
+        model = ConversationClub
+        fields = '__all__'
+        read_only_fields = ['created_at']

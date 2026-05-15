@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuthStore } from '../store/useAuthStore';
 import api from '../utils/api';
 import {
-  ChevronLeft, Zap, Flame, Trophy, BookOpen, CheckCircle2, Clock, User, Calendar, ArrowRight
+  ChevronLeft, Zap, Flame, Trophy, BookOpen, CheckCircle2, Clock, User, Calendar, ArrowRight, MessageCircle, Link as LinkIcon
 } from 'lucide-react';
 
 interface LessonCompletion {
@@ -23,20 +23,27 @@ const ProfilePage: React.FC = () => {
   const [completions, setCompletions] = useState<LessonCompletion[]>([]);
   const [badges, setBadges] = useState<BadgeItem[]>([]);
   const [enrollment, setEnrollment] = useState<any>(null);
+  const [upcomingClub, setUpcomingClub] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const load = async () => {
       try {
-        const [compRes, badgeRes, enrollRes] = await Promise.all([
+        const [compRes, badgeRes, enrollRes, clubRes] = await Promise.all([
           api.get('/learning/completions/'),
           api.get('/learning/badges/'),
-          api.get('/learning/enrollments/')
+          api.get('/learning/enrollments/'),
+          api.get('/scheduling/conversation-clubs/'),
         ]);
         setCompletions(compRes.data.results || compRes.data);
         setBadges(badgeRes.data.results || badgeRes.data);
         const enrollments = enrollRes.data.results || enrollRes.data;
         if (enrollments.length > 0) setEnrollment(enrollments[0]);
+        const clubs: any[] = clubRes.data.results || clubRes.data;
+        const next = clubs
+          .filter(c => new Date(c.start_time) >= new Date())
+          .sort((a, b) => new Date(a.start_time).getTime() - new Date(b.start_time).getTime())[0];
+        if (next) setUpcomingClub(next);
       } catch (err) {
         console.error('Error loading profile data', err);
       } finally {
@@ -175,6 +182,40 @@ const ProfilePage: React.FC = () => {
               />
             </div>
             <p className="text-sm font-bold text-primary-600">{Math.round(enrollment.progress_percentage)}% Complete</p>
+          </div>
+        )}
+
+        {/* Upcoming Conversation Club */}
+        {upcomingClub && (
+          <div className="soft-ui-box p-6 flex items-center justify-between gap-6 bg-gradient-to-r from-emerald-50 to-white border border-emerald-100 hover:shadow-lg transition-all group">
+            <div className="flex items-center gap-5">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-600 text-white flex flex-col items-center justify-center font-extrabold shadow-md">
+                <span className="text-2xl leading-none">{new Date(upcomingClub.start_time).getDate()}</span>
+                <span className="text-xs uppercase tracking-widest">{new Date(upcomingClub.start_time).toLocaleString('es', { month: 'short' })}</span>
+              </div>
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <MessageCircle size={14} className="text-emerald-600" />
+                  <span className="text-xs font-bold text-emerald-600 uppercase tracking-widest">Próximo Club de Conversación</span>
+                </div>
+                <h3 className="text-lg font-extrabold text-gray-800 group-hover:text-emerald-700 transition-colors">{upcomingClub.title}</h3>
+                <p className="text-gray-400 text-sm mt-0.5 flex items-center gap-1">
+                  <Clock size={12} />
+                  {new Date(upcomingClub.start_time).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}
+                  {' – '}
+                  {new Date(upcomingClub.end_time).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' })}
+                  {' · Nivel '}{upcomingClub.level_required}
+                </p>
+              </div>
+            </div>
+            <a
+              href={upcomingClub.meeting_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-5 py-3 bg-emerald-600 text-white font-bold rounded-xl text-sm hover:bg-emerald-700 transition-all shadow-md hover:-translate-y-0.5 flex-shrink-0"
+            >
+              <LinkIcon size={14} /> Unirme
+            </a>
           </div>
         )}
 

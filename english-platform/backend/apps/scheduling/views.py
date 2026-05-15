@@ -1,6 +1,6 @@
 from rest_framework import viewsets, permissions
-from .models import TeacherAvailability, Booking, Review
-from .serializers import TeacherAvailabilitySerializer, BookingSerializer, ReviewSerializer
+from .models import TeacherAvailability, Booking, Review, ConversationClub
+from .serializers import TeacherAvailabilitySerializer, BookingSerializer, ReviewSerializer, ConversationClubSerializer
 
 class TeacherAvailabilityViewSet(viewsets.ModelViewSet):
     queryset = TeacherAvailability.objects.all()
@@ -47,3 +47,11 @@ class ReviewViewSet(viewsets.ModelViewSet):
             student=self.request.user,
             teacher=booking.availability_slot.teacher
         )
+
+class ConversationClubViewSet(viewsets.ModelViewSet):
+    queryset = ConversationClub.objects.select_related('teacher').all()
+    serializer_class = ConversationClubSerializer
+    permission_classes = [permissions.IsAuthenticated]
+
+    def perform_create(self, serializer):
+        serializer.save(teacher=self.request.user)
